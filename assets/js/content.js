@@ -21,14 +21,15 @@ window.TOA = {
     location: "Buenos Aires · Lisbon · Barcelona"
   },
 
-  /* ---------- Form connections ----------
-     Paste the endpoint URL from your form service here (see README).
-     While these are "", the forms DO NOT submit anywhere: the site says so
+  /* ---------- Form connections (Web3Forms) ----------
+     Paste your Web3Forms access key below (web3forms.com sends it to the
+     email you sign up with). All three forms use the same key and arrive
+     in that inbox, each with its own subject line.
+     While the key is "", the forms DO NOT submit anywhere: the site says so
      and offers to send the answers by email instead. */
   forms: {
-    partner: "",   // e.g. "https://formspree.io/f/abcdwxyz"
-    creator: "",   // e.g. "https://formspree.io/f/efghwxyz"
-    trip: ""       // trip requests for weekend travel, e.g. "https://formspree.io/f/ijklwxyz"
+    web3formsKey: "d3b65528-aa93-4833-adb9-2de287161cbd",   // Web3Forms form "la vida toa website" (lavidatoa.co@gmail.com)
+    fromName: "la vida toa website"
   },
 
   /* ---------- Hero media (homepage) ----------

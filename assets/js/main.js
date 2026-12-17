@@ -265,7 +265,9 @@
   /* ---------- forms ---------- */
   $$("form[data-form]").forEach(function (form) {
     var key = form.getAttribute("data-form");
-    var endpoint = (T.forms || {})[key] || "";
+    var F = T.forms || {};
+    var w3key = (F.web3formsKey || "").trim();
+    var endpoint = w3key ? "https://api.web3forms.com/submit" : (F[key] || "");
     var status = $(".status", form);
     var btn = $("button[type=submit]", form);
     var subject = form.getAttribute("data-subject") || "Website enquiry";
@@ -318,9 +320,27 @@
       }
 
       btn.disabled = true; btn.textContent = "Sending…";
-      fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      var raw = new FormData(form), data = new FormData(), seen = {};
+      raw.forEach(function (v, k) {
+        if (k === "_gotcha") return;                       // honeypot, already checked
+        if (k === "_subject") { data.set("subject", v); return; }
+        var name = k.replace(/\[\]$/, "");                 // checkbox groups -> one line
+        if (seen[name]) data.set(name, data.get(name) + ", " + v);
+        else { data.set(name, v); seen[name] = 1; }
+      });
+      if (!data.get("subject")) data.set("subject", subject);
+      if (w3key) {
+        data.set("access_key", w3key);
+        data.set("from_name", F.fromName || "la vida toa website");
+        data.set("form", subject);
+      }
+      fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) {
-          if (!r.ok) throw new Error(r.status);
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+          });
+        })
+        .then(function () {
           form.reset();
           show("<p><strong>Thank you — it’s with us.</strong></p><p>We read every message and will reply to your email within a few days.</p>");
         })
