@@ -66,7 +66,7 @@ window.TOA = {
       status: "developing",
       season: "Spring 2027",
       note: "Creators arriving in February for the spring semester.",
-      image: ""
+      image: "assets/img/city-lisbon.jpg"
     },
     {
       id: "barcelona",
