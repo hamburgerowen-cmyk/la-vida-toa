@@ -55,7 +55,7 @@ window.TOA = {
       status: "developing",
       season: "Spring 2027",
       note: "Our founding city. Creators on the ground January to May, with trips across South America.",
-      image: ""
+      image: "assets/img/city-buenos-aires.jpg"
     },
     {
       id: "lisbon",
@@ -76,7 +76,7 @@ window.TOA = {
       status: "developing",
       season: "Spring 2027",
       note: "Creators on the ground January to May.",
-      image: ""
+      image: "assets/img/city-barcelona.jpg"
     }
   ],
 
