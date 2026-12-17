@@ -91,7 +91,7 @@ window.TOA = {
     { title: "Travel edit", city: "London · Singapore · Mexico City", category: "destinations", type: "video", shape: "tall", image: "assets/media/travel-edit.mp4", poster: "assets/img/travel-edit-poster.jpg", link: "", placeholder: false },
     { title: "Sunset over the rooftops", city: "Gracy’s Super Club · Valletta, Malta", category: "hospitality", type: "photo", shape: "wide", image: "assets/img/gracys-dome-sunset.jpg", link: "", placeholder: false },
     { title: "Above the lake", city: "Dolomites, Italy", category: "destinations", type: "photo", shape: "square", image: "assets/img/dolomites-valley.jpg", link: "", placeholder: false },
-    { title: "Sunset over the Pacific", city: "Asia, Peru", category: "hospitality", type: "photo", shape: "wide", image: "assets/img/peru-sunset.jpg", link: "", placeholder: false },
+    { title: "Sunset over the Pacific", city: "Lima, Peru", category: "hospitality", type: "photo", shape: "wide", image: "assets/img/peru-sunset.jpg", link: "", placeholder: false },
     { title: "Alps trip", city: "The Alps", category: "experiences", type: "video", shape: "tall", image: "assets/media/alps-trip.mp4", poster: "assets/img/alps-trip-poster.jpg", link: "", placeholder: false },
     { title: "Wheels up", city: "Houston, Texas", category: "experiences", type: "photo", shape: "wide", image: "assets/img/houston-jet.jpg", link: "", placeholder: false },
     { title: "Breakfast at Tsukiji", city: "Tsukiji Fish Market, Tokyo", category: "hospitality", type: "photo", shape: "square", image: "assets/img/tsukiji-sushi.jpg", link: "", placeholder: false },
