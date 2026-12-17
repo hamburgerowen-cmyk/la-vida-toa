@@ -262,6 +262,15 @@
     }).join("");
   }
 
+  /* ---------- creator form: show group members box when not applying alone ---------- */
+  var grp = document.getElementById("c-group"), grpWho = document.getElementById("c-group-who-field");
+  if (grp && grpWho) {
+    var syncGroup = function () { grpWho.hidden = grp.selectedIndex === 0; };
+    grp.addEventListener("change", syncGroup);
+    grp.form && grp.form.addEventListener("reset", function () { setTimeout(syncGroup, 0); });
+    syncGroup();
+  }
+
   /* ---------- forms ---------- */
   $$("form[data-form]").forEach(function (form) {
     var key = form.getAttribute("data-form");

@@ -278,3 +278,5 @@ fieldset.field{border:0;margin:0;padding:0}
 .prose h2{font-size:clamp(28px,3vw,38px);margin:48px 0 14px}
 .prose h2:first-child{margin-top:0}
 .prose p+p{margin-top:14px}
+
+.field[hidden]{display:none}
