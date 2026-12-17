@@ -39,22 +39,22 @@
 
   /* ---------- header ---------- */
   var links = [
-    ["brands", "brands.html", "For brands"],
-    ["creators", "creators.html", "For creators"],
-    ["work", "work.html", "Our work"],
-    ["network", "network.html", "Network"],
-    ["about", "about.html", "About"]
+    ["brands", "/brands", "For brands"],
+    ["creators", "/creators", "For creators"],
+    ["work", "/work", "Our work"],
+    ["network", "/network", "Network"],
+    ["about", "/about", "About"]
   ];
   var hdr = doc.createElement("header");
   hdr.className = "hdr";
   hdr.innerHTML =
-    '<div class="wrap"><a class="logo" href="index.html" aria-label="la vida toa, home">la vida toa</a>' +
+    '<div class="wrap"><a class="logo" href="/" aria-label="la vida toa, home">la vida toa</a>' +
     '<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>' +
     '<nav class="nav" id="site-nav" aria-label="Main">' +
     links.map(function (l) {
       return '<a href="' + l[1] + '"' + (page === l[0] ? ' aria-current="page"' : "") + ">" + l[2] + "</a>";
     }).join("") +
-    '<a class="btn" href="brands.html#inquiry">Work with us</a></nav></div>';
+    '<a class="btn" href="/brands#inquiry">Work with us</a></nav></div>';
   body.insertBefore(hdr, body.firstChild);
   var skip = doc.createElement("a");
   skip.className = "skip"; skip.href = "#main"; skip.textContent = "Skip to content";
@@ -90,13 +90,13 @@
   ftr.innerHTML =
     '<div class="wrap"><p class="tag">out &amp; about.</p>' +
     '<div class="ftr-grid">' +
-    '<div><h4>Partnership inquiries</h4><ul><li><a href="brands.html#inquiry">Work with us</a></li>' +
+    '<div><h4>Partnership inquiries</h4><ul><li><a href="/brands#inquiry">Work with us</a></li>' +
     '<li><a href="mailto:' + esc(C.email) + '">' + esc(C.email) + "</a></li>" +
     (C.phone ? '<li><a href="tel:' + esc(C.phone.replace(/[^+\d]/g, "")) + '">' + esc(C.phone) + "</a></li>" : "") +
     "</ul></div>" +
-    '<div><h4>Creator applications</h4><ul><li><a href="creators.html#apply">Become a creator</a></li><li><a href="network.html">Where we are</a></li></ul></div>' +
+    '<div><h4>Creator applications</h4><ul><li><a href="/creators#apply">Become a creator</a></li><li><a href="/network">Where we are</a></li></ul></div>' +
     "<div><h4>Follow</h4><ul>" + social.join("") + "</ul></div>" +
-    '<div><h4>Explore</h4><ul><li><a href="work.html">Our work</a></li><li><a href="about.html">About us</a></li><li><a href="privacy.html">Privacy policy</a></li></ul></div>' +
+    '<div><h4>Explore</h4><ul><li><a href="/work">Our work</a></li><li><a href="/about">About us</a></li><li><a href="/privacy">Privacy policy</a></li></ul></div>' +
     "</div>" +
     '<div class="ftr-base"><span>© ' + new Date().getFullYear() + " la vida toa</span><span>" + esc(C.location || "") + "</span></div></div>";
   body.appendChild(ftr);
@@ -133,7 +133,7 @@
   var cityRows = $("[data-cities]");
   if (cityRows) {
     cityRows.innerHTML = cities.map(function (c) {
-      return '<li class="city rv"><a href="network.html#' + esc(c.id) + '">' +
+      return '<li class="city rv"><a href="/network#' + esc(c.id) + '">' +
         '<span class="city-name">' + esc(c.name) + "</span>" +
         '<span class="city-meta">' + esc(c.country) + " · " + esc(c.season) + "</span>" +
         '<span class="pill ' + (c.status === "established" ? "est" : "dev") + '">' + statusLabel(c.status) + "</span>" +
@@ -171,7 +171,7 @@
         "<h3>" + esc(c.name) + "</h3>" +
         '<p class="pill ' + (c.status === "established" ? "est" : "dev") + '">' + statusLabel(c.status) + " market</p>" +
         "<p>" + esc(c.note) + "</p>" +
-        '<div class="cc-links"><a class="arrow" href="brands.html#inquiry">Partner in ' + esc(c.name) + '</a><a class="arrow" href="creators.html#apply">Create in ' + esc(c.name) + "</a></div></div>";
+        '<div class="cc-links"><a class="arrow" href="/brands#inquiry">Partner in ' + esc(c.name) + '</a><a class="arrow" href="/creators#apply">Create in ' + esc(c.name) + "</a></div></div>";
       if (location.hash.slice(1) !== c.id) history.replaceState(null, "", "#" + c.id);
       if (scroll && window.innerWidth < 900) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
